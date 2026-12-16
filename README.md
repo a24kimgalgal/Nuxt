@@ -1,10 +1,10 @@
-# Nuxt Minimal Starter
+# MangaVault
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Aplicacion Nuxt para explorar mangas, consultar su ficha y guardar favoritos.
 
-## Setup
+## Instalacion
 
-Make sure to install dependencies:
+Instala las dependencias con tu gestor de paquetes:
 
 ```bash
 # npm
@@ -20,9 +20,9 @@ yarn install
 bun install
 ```
 
-## Development Server
+## Servidor de desarrollo
 
-Start the development server on `http://localhost:3000`:
+Inicia el servidor de desarrollo en `http://localhost:3000`:
 
 ```bash
 # npm
@@ -38,9 +38,9 @@ yarn dev
 bun run dev
 ```
 
-## Production
+## Produccion
 
-Build the application for production:
+Genera la aplicacion para produccion:
 
 ```bash
 # npm
@@ -56,7 +56,7 @@ yarn build
 bun run build
 ```
 
-Locally preview production build:
+Previsualiza localmente la compilacion:
 
 ```bash
 # npm
@@ -72,4 +72,20 @@ yarn preview
 bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Estructura
+
+```text
+app/
+  assets/css/       Estilos globales, actualmente en main.css
+  components/
+    manga/          Componentes de mangas
+    search/         Componentes de busqueda
+  composables/      Logica reutilizable de la interfaz
+  layouts/          Estructura compartida de las paginas
+  pages/            Rutas de Nuxt
+  services/         Acceso a la API y normalizacion de datos
+  stores/           Estado compartido con Pinia
+public/             Archivos estaticos
+```
+
+La API de manga se configura en `nuxt.config.ts` mediante `runtimeConfig.public.apiBase`.

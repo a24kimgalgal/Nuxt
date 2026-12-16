@@ -1,7 +1,7 @@
-import { createCommunicationManager } from '~/services/communicationManager'
+import { createMangaApi } from '~/services/mangaApi'
 
-export function useSearch() {
-  const manager = createCommunicationManager()
+export function useMangaSearch() {
+  const manager = createMangaApi()
   const query = ref('')
   const results = ref([])
   const loading = ref(false)

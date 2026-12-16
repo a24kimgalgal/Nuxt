@@ -1,8 +1,8 @@
 <script setup>
-import { createCommunicationManager } from '~/services/communicationManager'
+import { createMangaApi } from '~/services/mangaApi'
 
 const route = useRoute()
-const manager = createCommunicationManager()
+const manager = createMangaApi()
 const { data: manga, pending, error } = await useAsyncData(`manga-${route.params.id}`, () =>
   manager.getItemById(route.params.id)
 )

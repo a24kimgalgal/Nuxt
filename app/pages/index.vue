@@ -1,9 +1,10 @@
 <script setup>
-import { createCommunicationManager } from '~/services/communicationManager'
+import MangaCard from '~/components/manga/MangaCard.vue'
+import { createMangaApi } from '~/services/mangaApi'
 
 useHead({ title: 'MangaVault - Inicio' })
 
-const manager = createCommunicationManager()
+const manager = createMangaApi()
 const { data: mangas, pending, error } = await useAsyncData('top-manga', () => manager.getTopManga())
 </script>
 

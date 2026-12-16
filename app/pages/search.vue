@@ -1,7 +1,10 @@
 <script setup>
+import MangaCard from '~/components/manga/MangaCard.vue'
+import SearchBar from '~/components/search/SearchBar.vue'
+
 useHead({ title: 'MangaVault - Buscar' })
 
-const { query, results, loading, error, page, hasNext, loadPage, search, changePage } = useSearch()
+const { query, results, loading, error, page, hasNext, loadPage, search, changePage } = useMangaSearch()
 
 await loadPage()
 </script>

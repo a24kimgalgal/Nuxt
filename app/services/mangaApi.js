@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-export function createCommunicationManager() {
+export function createMangaApi() {
   const config = useRuntimeConfig()
   const api = axios.create({
     baseURL: config.public.apiBase,
