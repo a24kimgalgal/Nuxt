@@ -2,11 +2,27 @@ import { defineStore } from 'pinia'
 
 export const useFavoritesStore = defineStore('favorites', () => {
   const favorites = ref([])
+  let hydrated = false
 
   function hydrate() {
-    if (import.meta.client) {
+    if (!import.meta.client || hydrated) {
+      return
+    }
+
+    hydrated = true
+
+    try {
       const stored = localStorage.getItem('manga-vault-favorites')
-      if (stored) favorites.value = JSON.parse(stored)
+      if (!stored) return
+
+      const parsed = JSON.parse(stored)
+      if (!Array.isArray(parsed)) {
+        throw new TypeError('El valor almacenado de favoritos no es una lista.')
+      }
+
+      favorites.value = parsed
+    } catch (error) {
+      console.error('No se pudieron recuperar los favoritos guardados.', error)
     }
   }
 

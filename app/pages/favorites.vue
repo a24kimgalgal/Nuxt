@@ -4,7 +4,6 @@ import MangaCard from '~/components/manga/MangaCard.vue'
 useHead({ title: 'MangaVault - Favoritos' })
 
 const favoritesStore = useFavoritesStore()
-onMounted(() => favoritesStore.hydrate())
 </script>
 
 <template>

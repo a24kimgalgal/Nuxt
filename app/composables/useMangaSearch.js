@@ -1,4 +1,4 @@
-import { createMangaApi } from '~/services/mangaApi'
+import { createMangaApi, getMangaApiErrorMessage } from '~/services/mangaApi'
 
 export function useMangaSearch() {
   const manager = createMangaApi()
@@ -18,10 +18,13 @@ export function useMangaSearch() {
       results.value = response.mangas
       hasNext.value = response.hasNext
       page.value = requestedPage
-    } catch {
+    } catch (cause) {
       results.value = []
       hasNext.value = false
-      error.value = 'No se pudo cargar el catalogo.'
+      error.value = getMangaApiErrorMessage(
+        cause,
+        'No se pudo cargar el catalogo. Intentalo de nuevo.'
+      )
     } finally {
       loading.value = false
     }

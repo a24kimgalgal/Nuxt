@@ -1,5 +1,5 @@
 <script setup>
-import { createMangaApi } from '~/services/mangaApi'
+import { createMangaApi, getMangaApiErrorMessage } from '~/services/mangaApi'
 
 const route = useRoute()
 const manager = createMangaApi()
@@ -21,7 +21,10 @@ function coverUrl() {
 <template>
   <section class="detail-section">
     <p v-if="pending" class="status">Cargando manga...</p>
-    <p v-else-if="error || !manga" class="status status-error">No se encontro este manga.</p>
+    <p v-else-if="error" class="status status-error">
+      {{ getMangaApiErrorMessage(error, 'No se pudo cargar la ficha del manga.') }}
+    </p>
+    <p v-else-if="!manga" class="status status-error">No se encontro este manga.</p>
     <div v-else class="detail-layout">
       <div class="detail-cover">
         <img :src="coverUrl()" :alt="manga.title">

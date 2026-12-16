@@ -1,6 +1,6 @@
 <script setup>
 import MangaCard from '~/components/manga/MangaCard.vue'
-import { createMangaApi } from '~/services/mangaApi'
+import { createMangaApi, getMangaApiErrorMessage } from '~/services/mangaApi'
 
 useHead({ title: 'MangaVault - Inicio' })
 
@@ -32,7 +32,9 @@ const { data: mangas, pending, error } = await useAsyncData('top-manga', () => m
     </div>
 
     <p v-if="pending" class="status">Cargando mangas...</p>
-    <p v-else-if="error" class="status">No se pudieron cargar los mangas.</p>
+    <p v-else-if="error" class="status status-error">
+      {{ getMangaApiErrorMessage(error, 'No se pudieron cargar los mangas.') }}
+    </p>
     <div v-else class="manga-grid">
       <MangaCard v-for="manga in mangas" :key="manga.mal_id" :manga="manga" />
     </div>

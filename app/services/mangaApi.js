@@ -1,5 +1,21 @@
 import axios from 'axios'
 
+export function getMangaApiErrorMessage(error, fallbackMessage) {
+  if (!axios.isAxiosError(error)) {
+    return fallbackMessage
+  }
+
+  if (error.response) {
+    return `El servicio de manga respondio con el error HTTP ${error.response.status}.`
+  }
+
+  if (error.request) {
+    return 'No se pudo conectar con el servicio de manga. Comprueba tu conexion.'
+  }
+
+  return fallbackMessage
+}
+
 export function createMangaApi() {
   const config = useRuntimeConfig()
   const api = axios.create({
